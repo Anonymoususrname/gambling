@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Ball Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    const access = sessionStorage.getItem("isAdmin");
+    if (!access) {
+      const pwd = prompt("Enter admin password:");
+      if (pwd === "1") {
+        sessionStorage.setItem("isAdmin", "true");
+      } else {
+        alert("Access denied");
+        location.href = "../client/index.html";
+      }
+    }
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>🎯 Admin Panel</h1>
+  <label>Select Result Mode:
+    <select id="resultMode">
+      <option value="random">🎲 Random</option>
+      <option value="win">🏆 Always Win</option>
+      <option value="lose">❌ Always Lose</option>
+      <option value="close">😬 Close Lose</option>
+    </select>
+  </label>
+  <button onclick="setMode()">Set Mode</button>
+  <p id="status"></p>
+  <hr>
+  <h2>📋 User Predictions</h2>
+  <ul id="predictionList"></ul>
+  <hr>
+  <h2>📘 Game Rules</h2>
+  <ul>
+    <li>Player selects one of 20 <b>colored balls</b> (Red/Blue 0–9)</li>
+    <li>Admin sets how results behave: Win / Lose / Close / Random</li>
+    <li>Prediction result is shown immediately</li>
+  </ul>
+</body>
+</html>
